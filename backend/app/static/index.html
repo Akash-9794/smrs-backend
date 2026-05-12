@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Medical Record System</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Smart Medical Record System</p>
+          <h1>Medical Report Analyzer</h1>
+        </div>
+        <div class="service-state" id="serviceState">Checking API</div>
+      </header>
+
+      <section class="upload-panel" aria-labelledby="uploadTitle">
+        <div>
+          <h2 id="uploadTitle">Upload report</h2>
+          <p>PDF or image report. The backend extracts text, detects report type, finds important medical facts, and creates a patient-friendly summary.</p>
+        </div>
+        <form id="uploadForm" class="upload-form">
+          <label class="drop-zone" id="dropZone">
+            <input id="fileInput" name="file" type="file" accept=".pdf,image/*" required>
+            <span class="drop-title">Choose a PDF or image</span>
+            <span class="drop-subtitle" id="fileName">No file selected</span>
+          </label>
+          <button type="submit" id="submitButton">Analyze Report</button>
+        </form>
+      </section>
+
+      <section class="status-panel hidden" id="loadingPanel">
+        <div class="loader"></div>
+        <div>
+          <h2>Analyzing report</h2>
+          <p>Reading the document and building the structured summary.</p>
+        </div>
+      </section>
+
+      <section class="error-panel hidden" id="errorPanel"></section>
+
+      <section class="results hidden" id="results">
+        <section class="summary-band">
+          <div>
+            <p class="eyebrow">Patient-friendly summary</p>
+            <h2 id="oneLineSummary"></h2>
+          </div>
+          <div class="score-grid">
+            <div class="score">
+              <span id="summaryConfidence">0%</span>
+              <small>Summary confidence</small>
+            </div>
+            <div class="score">
+              <span id="estimatedAccuracy">0%</span>
+              <small>Estimated accuracy</small>
+            </div>
+            <div class="score">
+              <span id="reportConfidence">0%</span>
+              <small>Type confidence</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="details-grid">
+          <article class="panel">
+            <h3>Report Details</h3>
+            <dl class="meta-list" id="metaList"></dl>
+          </article>
+
+          <article class="panel">
+            <h3>Confidence Note</h3>
+            <p id="confidenceExplanation"></p>
+          </article>
+        </section>
+
+        <section class="panel">
+          <h3>Patient Summary</h3>
+          <ul class="clean-list" id="patientSummary"></ul>
+        </section>
+
+        <section class="panel">
+          <h3>Key Findings</h3>
+          <div class="finding-list" id="keyFindings"></div>
+        </section>
+
+        <section class="two-column">
+          <article class="panel">
+            <h3>Abnormal Results</h3>
+            <div class="finding-list compact" id="abnormalResults"></div>
+          </article>
+          <article class="panel">
+            <h3>Likely Meaning</h3>
+            <ul class="clean-list" id="likelyMeaning"></ul>
+          </article>
+        </section>
+
+        <section class="two-column">
+          <article class="panel">
+            <h3>Next Steps</h3>
+            <ul class="clean-list" id="nextSteps"></ul>
+          </article>
+          <article class="panel">
+            <h3>Questions For Doctor</h3>
+            <ul class="clean-list" id="doctorQuestions"></ul>
+          </article>
+        </section>
+
+        <section class="two-column">
+          <article class="panel">
+            <h3>Extracted Entities</h3>
+            <div class="entity-list" id="entities"></div>
+          </article>
+          <article class="panel warning">
+            <h3>Red Flags</h3>
+            <ul class="clean-list" id="redFlags"></ul>
+          </article>
+        </section>
+
+        <section class="panel">
+          <h3>Technical Summary</h3>
+          <p id="technicalSummary"></p>
+        </section>
+
+        <section class="panel">
+          <h3>Extracted Text Preview</h3>
+          <pre id="textPreview"></pre>
+        </section>
+
+        <section class="panel disclaimer">
+          <h3>Disclaimer</h3>
+          <p id="disclaimer"></p>
+        </section>
+      </section>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

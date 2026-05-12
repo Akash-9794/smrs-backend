@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: smart-medical-record-api
+    env: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: MAX_UPLOAD_MB
+        value: 25
+      - key: MAX_PAGES
+        value: 20
+      - key: OCR_LANGUAGES
+        value: eng
+      - key: ENABLE_TRANSFORMER_CLASSIFIER
+        value: false
+      - key: ENABLE_MEDICAL_NER
+        value: false
+      - key: ENABLE_TRANSFORMER_SUMMARY
+        value: false
+      - key: CORS_ORIGINS
+        value: "*"

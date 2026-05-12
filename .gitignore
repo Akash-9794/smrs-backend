@@ -1,0 +1,16 @@
+backend/venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.env
+.env.*
+!backend/.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+backend/temp.txt
+uploads/
+.DS_Store
